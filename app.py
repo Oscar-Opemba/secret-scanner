@@ -1,3 +1,4 @@
+__version__ = "0.3.0"
 import argparse
 import json
 import re
@@ -21,6 +22,7 @@ def analyze(values):
 def main():
     parser=argparse.ArgumentParser(description='Scan local text or a local file for likely secrets with redacted output.')
     parser.add_argument('path',nargs='?'); parser.add_argument('--web',action='store_true'); parser.add_argument('--port',type=int,default=8086)
+    parser.add_argument('--version',action='version',version=__version__)
     args=parser.parse_args()
     if args.web: serve('Local Secret Scanner',[('text','Text or log excerpt','textarea','Paste a small local snippet for scanning')],analyze,args.port)
     elif args.path:
